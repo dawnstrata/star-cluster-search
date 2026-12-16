@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these search results or this code, please cite it as below."
+title: "Searching the Milky Way bulge for hidden star clusters with Gaia proper motions: pilot, validation and null result"
+type: dataset
+authors:
+  - family-names: Walton
+    given-names: Craig
+    orcid: "https://orcid.org/0000-0003-2659-644X"
+version: "0.1.0"
+date-released: "2026-12-16"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/dawnstrata/star-cluster-search"
+abstract: >-
+  A streamed, tile-by-tile Gaia DR3 search for compact co-moving groups of old stars (globular-cluster-like
+  objects) in the Galactic bulge, using a sky x proper-motion matched filter with old-population
+  colour-magnitude windows. Every tile is also searched with locally shuffled proper motions as a
+  false-alarm control. The pilot covers 31 deg^2 (l = 1-11 deg, b = -4.5 to -1 deg): all 7 known globular
+  clusters were recovered blind, completeness was measured with 108 injected synthetic clusters, and no
+  excess of unmatched detections over the control was found. One follow-up candidate is listed.
+keywords:
+  - star clusters
+  - globular clusters
+  - Galactic bulge
+  - Gaia DR3
+  - proper motions
+  - matched filter
+  - null results
+  - survey coverage
