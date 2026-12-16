@@ -80,7 +80,7 @@ These are relevant as method analogues and to show where the plane is not covere
    - Near-IR surveys see through the dust, but they have been searched mainly by eye or by star counts, with
      PM confirmation case by case: VVV/VVVX (Minniti et al. 2010) for 295° < l < 10°, and UKIDSS GPS
      (Lucas et al. 2008) for the northern plane.
-   - VVV PMs (VIRAC2; Smith et al. 2025, MNRAS, reference not checked) now make a *systematic* near-IR
+   - VVV PMs (VIRAC2; Smith et al. 2025, MNRAS 536, 3707; public at ESO and VizieR II/387) now make a *systematic* near-IR
      PM-sky search possible. To our knowledge, no systematic PM + CMD matched-filter search over the whole
      VVVX area has been published. **This is the best long-term target.**
 2. **Northern inner plane, 10° < l < 60°, |b| < 2°**, outside VVV.

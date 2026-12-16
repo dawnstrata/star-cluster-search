@@ -230,11 +230,17 @@ def merge(peaks):
     return out
 
 
-def search_stars(s, lb0, tile=None):
+def gaia_passes():
+    """(name, mask function of the star dict) for the Gaia old-population CMD windows; the first is 'all'."""
+    return [(n, (lambda f, d_, e_: (lambda s: cmdfilter.window_mask(s['g'], s['bprp'], f, d_, e_)))(f, dm, e))
+            for n, f, dm, e in cmdfilter.passes()]
+
+
+def search_stars(s, lb0, tile=None, passes=None):
     grid = make_grid(s)
     peaks = []
-    for name, feh, dm, e in cmdfilter.passes():
-        m = cmdfilter.window_mask(s['g'], s['bprp'], feh, dm, e)
+    for name, fn in (passes or gaia_passes()):
+        m = fn(s)
         if m.sum() < 50:
             continue
         peaks += detect(s, m, grid, name)
@@ -249,17 +255,16 @@ def search_stars(s, lb0, tile=None):
     return peaks
 
 
-def diagnostics(s, peaks):
+def diagnostics(s, peaks, passes=None):
     """Per peak: sky-only excess (all PMs) and the PM-concentration ratio Q.
 
     Q = [(N-B) in the PM box / sky excess at all PMs] / [fraction of local field stars inside the PM box].
     A dust window or any sky-only overdensity has the field's PM distribution: Q ~ 1. A co-moving cluster: Q >> 1.
     The sky excess is floored at 2 sqrt(background) so a PM clump with no sky excess is not given an infinite Q.
     """
-    passes = {n: (f, dm, e) for n, f, dm, e in cmdfilter.passes()}
+    fns = dict(passes or gaia_passes())
     for p in peaks:
-        f, dm, e = passes[p['cmd']]
-        m = cmdfilter.window_mask(s['g'], s['bprp'], f, dm, e)
+        m = fns[p['cmd']](s)
         h, H = p['box'] / 2, CFG['bg_box'] / 2
         dx, dy = np.abs(s['x'] - p['x']), np.abs(s['y'] - p['y'])
         ap = m & (dx < h) & (dy < h)

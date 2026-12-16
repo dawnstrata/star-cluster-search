@@ -53,7 +53,7 @@ def simbad_clusters(ra, dec, rad):
 
 # Pilot / search regions whose SIMBAD clusters are folded into known_clusters.csv (l0, b0, radius deg)
 # (lmin, lmax, bmin, bmax) boxes, queried as 1-deg cones
-SIMBAD_REGIONS = [(0.0, 12.0, -6.0, 1.0)]
+SIMBAD_REGIONS = [(0.0, 12.0, -6.0, 3.0)]
 
 
 def rows_harris():

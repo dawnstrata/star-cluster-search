@@ -121,7 +121,10 @@ def vizier_table(source, cols, ra=None, dec=None, rad=None, extra=None):
         params.update({'-c': f'{ra:.6f} {dec:+.6f}', '-c.rd': f'{rad:.5f}'})
     params.update(extra or {})
     errs = []
-    for url in ['https://vizier.cfa.harvard.edu/viz-bin/asu-tsv', 'https://vizier.cds.unistra.fr/viz-bin/asu-tsv']:
+    # CfA three times (it sometimes returns an empty reply under load), then CDS
+    for k, url in enumerate(['https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'] * 3 + ['https://vizier.cds.unistra.fr/viz-bin/asu-tsv']):
+        if k:
+            time.sleep(15 * k)
         try:
             txt = http('GET', url, params=params, tries=4).text
             lines = [l for l in txt.splitlines() if l and not l.startswith('#')]

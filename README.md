@@ -23,6 +23,22 @@ its significance. Null results are reported as results.
   - Below threshold (9.5 > z ≥ 8.5, Q ≥ 3): 4 search vs 4 control.
 - **One candidate is worth follow-up:** **S1 at (l, b) = (6.652°, −1.890°)**. Its significance equals the
   expected false-alarm count, so **it is a candidate, not a discovery.** See below.
+- **Update (2026-12-16 night): S1 confirmed as a real compact co-moving group with VIRAC2, but young, not new as a
+  population.**
+  - **VIRAC2 near-IR proper motions** (independent instrument and epochs): z = 7.3, above all 30 random nearby
+    positions (max 2.6).
+  - **Narrow PM excess** (cluster-like), r_h ≈ 1′, and a young-looking near-IR sequence.
+  - **Same PM and parallax (0.37 mas) as the known young cluster HSC_100** (Hunt & Reffert 2023), whose catalogued
+    centre is 25.6′ away. Best reading: a compact core or companion of that young complex, not a globular cluster.
+- **New: near-IR (VIRAC2) pilot of the dusty strip** l = 2–10°, |b| ≲ 1.5–2°, 28.5 deg², 13.3 million stars,
+  where Gaia is blind.
+  - All 5 known globulars in the strip were found blind (UKS 1, Terzan 5 and 2MASS-GC02 at z = 37; VVV CL001 at
+    11; Gran 5 at 7.5).
+  - **No new globular-cluster candidates.** Peaks at the bulge's mean PM (patchy extinction) dominate.
+  - Five peaks at distinct, disc-like PMs: two belong to known structures (the Lagoon Nebula population; He et al.
+    cluster 2189).
+  - **One good new young-cluster candidate, IR7.374+0.619,** confirmed independently by Gaia. See
+    [Near-IR strip](#near-ir-virac2-pilot-of-the-dusty-strip).
 
 ## Using this if you are searching too
 
@@ -179,7 +195,7 @@ These are all unmatched peaks at z ≥ 8.5. Nothing below is a confirmed cluster
 
 | id | l, b (deg) | PM (mas/yr) | z | Q | Gaia PM-box excess (vet) | sky-only excess | parallax (mas) ap / field | VVV Ks<14 | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| **S1** | 6.652, −1.890 | (−0.75, −2.75) | 10.0 | 10.2 | z = 7.1 (11.4 with CMD) | none (−2.1) | 0.196 ± 0.021 / 0.243 | none (−0.6) | **candidate** |
+| **S1** | 6.652, −1.890 | (−0.75, −2.75) | 10.0 | 10.2 | z = 7.1 (11.4 with CMD) | none (−2.1) | 0.37 (no parallax cut; 0.196 was biased by the search's cut) | none (−0.6) | **real compact young group; same PM/parallax as known HSC_100 (see update)** |
 | S2 | 3.304, −1.039 | (0.25, −1.25) | 11.6 | 1.7 | 6.1 | +11.2 | 0.30 / 0.26 | +3.9 | sky overdensity at field PM; **also found by the control at the same spot**: not a cluster |
 | S3 | 3.637, −1.189 | (−0.25, −1.75) | 10.6 | 2.2 | 8.0 | +17.8 | 0.28 / 0.26 | +4.8 | sky overdensity at field PM: not a cluster |
 | S4, S5, S7 | 9.07, −2.26; 7.76, −2.16; 8.46, −2.19 | ≈(−3.5, −6.5) | 8.6–9.2 | 3.5–4.3 | 3.6–5.3 | +9 to +10 | ≈0.05–0.11 | none | below threshold. Three peaks at one PM along a 1.4° strip point to large-scale bulge structure, not clusters |
@@ -249,17 +265,64 @@ python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
 The inject and vet steps draw random numbers and fetch live services. Mirror differences can change individual
 rows slightly, but they should not change the conclusions.
 
+## Near-IR (VIRAC2) pilot of the dusty strip
+
+The same detector, control and diagnostics, run on **VIRAC2** absolute proper motions (VVV/VVVX; Smith et al. 2025,
+MNRAS 536, 3707; VizieR II/387) ([`src/search_ir.py`](src/search_ir.py)). The selection keeps Ks < 15.5,
+UWE < 1.5 and a PM error < 1.5 mas/yr, with no parallax cut. The colour windows are 0.6-mag J−Ks slices, plus "no J"
+and "all". Results are in [`results/ir/`](results/ir/), and tile JSONs in `scan/tiles_ir/`.
+
+- **Area:** 34 tiles, 28.5 deg², l = 2–10°, b ≈ −1.5 to +2°. 13.3 million stars; 2.9 GB was streamed and discarded.
+- **Known globulars:** all 5 were found blind (z = 7.5–37). At the control-calibrated threshold, 3/5 pass:
+  VVV CL001 (z = 11.1) and Gran 5 (7.5) fall just below.
+- **Thresholds:** the shuffled control is much noisier here than in the Gaia fields.
+  - **z-only:** no threshold gives ≤ 1 unmatched control peak.
+  - **With the PM-concentration cut Q ≥ 3:** the threshold is z ≥ 11.25, with 55 search peaks against 0 control.
+- **Those 55 peaks are mostly not clusters.** 50 of them lie at the bulge's mean PM (≈ (−3.6, −6.6) mas/yr),
+  strung along low-extinction lanes. This is the "dust window" failure mode, shifted to Q ≈ 3–5 in the near-IR.
+  Treat a near-IR peak at the bulge mean PM as extinction structure unless it is very concentrated.
+- **Injections** (60, synthetic old giant populations in Ks, J−Ks): only clusters with ≳ 45 giants (Ks < 15.5)
+  pass the threshold (6/18). The near-IR search, as configured, is far less sensitive than the Gaia search
+  further from the plane.
+- **The five peaks at distinct PMs, vetted with Gaia and VIRAC2:**
+
+| peak | PM (mas/yr) | z (det) | VIRAC2 vet z | Gaia vet z | Gaia plx (mas) | verdict |
+|---|---|---|---|---|---|---|
+| IR8.537−0.246 | (−0.7, −1.4) | 22.7 | 14.4 | 0.5 (Gaia blind) | — | compact co-moving group in a dusty star-forming field; Ryu 628 (IR cluster, no PM) 4.2′ away. **Candidate, possibly Ryu 628** |
+| IR3.593+0.264 | (−0.8, −1.5) | 15.7 | 7.9 | 0.5 (Gaia blind) | — | weaker; Cmg 470 6′ away. Candidate |
+| IR5.977−0.924 | (+1.4, −1.7) | 13.4 | 11.3 | 5.2 | 0.47 | Lagoon Nebula (M8 / NGC 6530) population. **Known association** |
+| IR8.356+0.024 | (−0.6, −1.4) | 12.6 | 6.4 | 13.8 | 0.26 | same PM as He et al. cluster 2189 (8′ away, r = 3′). **Probably known** |
+| **IR7.374+0.619** | **(−1.95, −4.60)** | 11.5 | 4.4 (null max 2.4) | **14.0** | **0.24 ± 0.02** | **new young-cluster candidate** (below) |
+
+**IR7.374+0.619** (RA, Dec = 269.9839°, −22.2770°):
+- **Narrow PM excess** in VIRAC2: 36 per (mas/yr)² within 0.5 mas/yr, against a null of −1 ± 9. The excess
+  vanishes beyond 1 mas/yr. A cluster shows this; an extinction window does not.
+- **Compact:** r_h ≈ 1.2′, with ~47 excess same-PM stars.
+- **Seen independently in Gaia DR3** at z = 14, with parallax 0.24 ± 0.02 mas (≈ 4 kpc).
+- Its field-subtracted near-IR sequence is near-vertical at J−Ks ≈ 1.1, Ks = 12.5–15.
+- It sits inside an active star-forming complex: the HII region GAL 007.39+00.67 (3.4′), IR bubbles, and many
+  Hi-GAL and JCMT dense clumps 1–4′ away. **No star cluster is catalogued within 6′.** The nearest is HSC_106, at
+  6.3′ and with a different PM.
+- **Reading:** a probably uncatalogued young cluster associated with that HII region. Plot:
+  [`results/IR7.374+0.619_followup.png`](results/IR7.374+0.619_followup.png).
+
+**Lessons from the near-IR pilot:**
+- The VizieR CfA mirror, the only reachable VIRAC2 service, went down twice for about 2 h during the run. Make the
+  pipeline stop and resume, rather than fail tile after tile.
+- **Parallax cuts bias candidate parallaxes.** S1's 0.196 mas came from the search's own d ≳ 4 kpc cut; without
+  the cut it is 0.37 mas.
+- Near-IR peaks at the bulge mean PM are extinction structure. Distinct-PM peaks are where the clusters are,
+  and in the plane they are young.
+
 ## Next steps (not done)
 
-1. **Near-IR proper motions.**
-   - Point `src/vet.py`'s VIRAC path, and then the detector itself, at VIRAC2, the VVV/VVVX PM catalogue.
-   - This moves the search into |b| < 1.5°, where Gaia is blind and the literature says the real room is.
-2. **Re-test S1** with VIRAC2 or Gaia DR4 PMs, and with a deeper optical CMD from DECaPS2.
-3. **Scale the Gaia search** to the rest of the VVVX footprint at |b| > 1° (≈300 deg², ≈7 h).
-   - Keep the control-calibrated thresholds per region, because the false-alarm rate depends on stellar density.
-4. **Add a time-split control.** Splitting by Gaia scan epochs is not possible with DR3 PMs. A position-rotation
-   control, which rotates PM vectors by a random angle about the local field mean, would test a different
-   systematic.
+1. **Near-IR thresholds per PM region:** exclude or down-weight the bulge-mean PM cell, then re-derive the threshold
+   and completeness for distinct-PM peaks only.
+2. **Follow up IR7.374+0.619 and IR8.537−0.246:** deeper near-IR imaging and spectroscopy of the bright members, a
+   radial velocity, and the HII region's kinematic distance.
+3. **Scale the Gaia search** to the rest of the VVVX footprint at |b| > 1° (≈300 deg², ≈7 h), with per-region
+   thresholds.
+4. **Add a rotation control:** rotate PM vectors by a random angle about the local field mean.
 
 ## Files
 

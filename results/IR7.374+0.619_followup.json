@@ -1,0 +1,48 @@
+{
+ "centre_l": 7.3736,
+ "centre_b": 0.6109,
+ "centre_ra": 269.98392,
+ "centre_dec": -22.27697,
+ "offset_arcmin": [
+  0.44,
+  -0.26
+ ],
+ "r_half_arcmin": 1.2,
+ "n_excess_within_4arcmin": 47.4,
+ "bg_density_per_arcmin2": 4.66,
+ "pm_excess_rings": [
+  0,
+  0.5,
+  1.0,
+  1.5,
+  2.5,
+  4.0
+ ],
+ "s1_excess_per_pm_area": [
+  36.13,
+  5.18,
+  -5.08,
+  -4.67,
+  -3.32
+ ],
+ "null_mean": [
+  -1.03,
+  1.66,
+  -0.27,
+  0.79,
+  -0.04
+ ],
+ "null_std": [
+  8.77,
+  5.23,
+  4.26,
+  2.4,
+  1.51
+ ],
+ "excess_fraction_within_0p5": 28.375,
+ "pm_med_core": "-1.95,-4.60",
+ "cmd_excess_peak": {
+  "Ks": 12.75,
+  "J-Ks": 1.1000000000000003
+ }
+}

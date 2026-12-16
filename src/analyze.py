@@ -30,8 +30,12 @@ def match_known(l, b, known, min_r=3.0, max_r=10.0):
     return np.flatnonzero(sep < rad), sep
 
 
+TILES = S.TILE_DIR
+INJ = os.path.join(RES, 'injections.csv')
+
+
 def load_tiles():
-    return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(S.TILE_DIR, '*.json')))]
+    return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(TILES, '*.json')))]
 
 
 def main():
@@ -99,8 +103,7 @@ def main():
                         sep=round(best['sep'], 2) if best else '', cmd=best['cmd'] if best else ''))
 
     # --- injections
-    inj = list(csv.DictReader(open(os.path.join(RES, 'injections.csv')))) if os.path.exists(
-        os.path.join(RES, 'injections.csv')) else []
+    inj = list(csv.DictReader(open(INJ))) if os.path.exists(INJ) else []
 
     def completeness(z, qmin=0):
         out = {}
@@ -234,4 +237,12 @@ def plots(curve, inj, zc, zz=None, tiles=None, known=None, cands=(), gcs=()):
 
 
 if __name__ == '__main__':
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--tiles', default=S.TILE_DIR, help='folder of tile JSONs')
+    ap.add_argument('--out', default=RES, help='output folder')
+    ap.add_argument('--inj', default=None, help='injection CSV (default: <out>/injections.csv)')
+    a = ap.parse_args()
+    TILES, RES = os.path.abspath(a.tiles), os.path.abspath(a.out)
+    INJ = a.inj or os.path.join(RES, 'injections.csv')
     main()

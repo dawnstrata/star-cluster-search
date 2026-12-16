@@ -3,10 +3,10 @@
 For each target (candidate, control peak, or known cluster), streamed and discarded afterwards:
   Gaia DR3 8' cone:   excess of PM- (and CMD-) selected stars in the aperture over a 4-8' annulus; mean parallax of
                       the PM-selected aperture stars vs the annulus; radial profile.
-  VIRAC (VVV, Smith et al. 2018; VizieR II/364) 8' cone, Ks < 15.5:
-                      near-IR PM vector-point diagram of aperture minus scaled annulus. We look for a clump at the
-                      same PM *offset from the field median* as Gaia found (VIRAC v1 PMs are not on Gaia's absolute
-                      frame, so we compare offsets).
+  VIRAC2 (VVV/VVVX near-IR astrometry, Smith et al. 2025, MNRAS 536, 3707; VizieR II/387) 8' cone, Ks < 15.5:
+                      independent instrument and epochs, PMs on the Gaia absolute frame. Excess of stars inside the
+                      same 1.5 x 1.5 mas/yr PM box as the Gaia detection (aperture vs annulus), their median PM,
+                      and the aperture-minus-annulus PM excess map.
 Run on the candidates, on the same number of top control peaks, and on known clusters, so the pass rate of the
 vetting itself is measured: a test that passes control peaks as often as candidates is no test.
 
@@ -36,11 +36,17 @@ def offsets(ra, dec, ra0, dec0):
     return dx.to(u.arcmin).value, dy.to(u.arcmin).value
 
 
-def virac_cone(ra, dec, rad_deg):
-    t = net.vizier_table('II/364/virac', ['RA_ICRS', 'DE_ICRS', 'Ksmag', 'Jmag', 'pmRA', 'pmDE', 'e_pmRA', 'e_pmDE'],
-                         ra=ra, dec=dec, rad=rad_deg, extra={'Ksmag': '<15.5', 'pmRA': '!='})
+VIRAC2_COLS = ['RAJ2000', 'DEJ2000', 'plx', 'e_plx', 'pmRA', 'e_pmRA', 'pmDE', 'e_pmDE', 'UWE', 'Jmag', 'Hmag', 'Ksmag']
+
+
+def virac_cone(ra, dec, rad_deg, ksmax=15.5):
+    """VIRAC2 sources with usable PMs: UWE < 1.5 and per-component PM error < 1.5 mas/yr."""
+    t = net.vizier_table('II/387/virac2', VIRAC2_COLS, ra=ra, dec=dec, rad=rad_deg, extra={'Ksmag': f'<{ksmax}'})
     f = lambda a: np.array([float(x) if x.strip() else np.nan for x in a])
-    return {k: f(v) for k, v in t.items()}
+    v = {k: f(a) for k, a in t.items()}
+    ok = (np.isfinite(v['pmRA']) & (np.nan_to_num(v['UWE'], nan=9) < 1.5) &
+          (np.nan_to_num(v['e_pmRA'], nan=9) < 1.5) & (np.nan_to_num(v['e_pmDE'], nan=9) < 1.5))
+    return {k: a[ok] for k, a in v.items()}
 
 
 def vvv_cone(ra, dec, rad_deg, ksmax=15.5):
@@ -115,35 +121,37 @@ def vet_one(t, plot=False, tag=''):
     except Exception as ex:
         out['vvv_note'] = repr(ex)[:80]
 
-    # ---- VIRAC (near-IR PMs; returned no rows from the CfA VizieR mirror on 2026-12-16)
+    # ---- VIRAC2 (near-IR PMs on the Gaia frame)
+    v = None
     try:
         v = virac_cone(ra, dec, R_OUT / 60)
-        vx, vy = offsets(v['RA_ICRS'], v['DE_ICRS'], ra, dec)
+        vx, vy = offsets(v['RAJ2000'], v['DEJ2000'], ra, dec)
         vr = np.hypot(vx, vy)
-        good = np.isfinite(v['pmRA']) & (np.hypot(v['e_pmRA'], v['e_pmDE']) < 2.0)
-        vap, vann = good & (vr < r_ap), good & (vr > R_ANN) & (vr < R_OUT)
-        vfield = np.array([np.median(v['pmRA'][vann]), np.median(v['pmDE'][vann])])
-        bins = (np.arange(-15, 15.01, 0.5) + vfield[0], np.arange(-15, 15.01, 0.5) + vfield[1])
-        z, Ha, Hb = pm_excess_map(v['pmRA'][vap], v['pmDE'][vap], v['pmRA'][vann], v['pmDE'][vann], sc, bins)
-        # VIRAC excess at the Gaia-predicted offset, and the global max
-        cx = np.digitize(vfield[0] + dpm_gaia[0], bins[0]) - 1
-        cy = np.digitize(vfield[1] + dpm_gaia[1], bins[1]) - 1
-        zpred = z[max(cx - 1, 0):cx + 2, max(cy - 1, 0):cy + 2].max() if 0 <= cx < z.shape[0] and 0 <= cy < z.shape[1] else np.nan
-        imax = np.unravel_index(np.argmax(z), z.shape)
-        out.update(virac_n_ap=int(vap.sum()), virac_n_ann=int(vann.sum()),
-                   virac_z_at_gaia_pm=round(float(zpred), 2), virac_z_max=round(float(z.max()), 2),
-                   virac_dpm_max=f'{bins[0][imax[0]] + 0.25 - vfield[0]:+.2f},{bins[1][imax[1]] + 0.25 - vfield[1]:+.2f}',
-                   virac_excess_at_gaia_pm=round(float((Ha - Hb)[max(cx - 1, 0):cx + 2, max(cy - 1, 0):cy + 2].max()), 1)
-                   if 0 <= cx < z.shape[0] and 0 <= cy < z.shape[1] else np.nan)
-    except Exception as ex:  # VIRAC outside coverage or service failure
+        v['x'], v['y'], v['r'] = vx, vy, vr
+        vap, vann = vr < r_ap, (vr > R_ANN) & (vr < R_OUT)
+        vin = (np.abs(v['pmRA'] - pm0[0]) < 0.75) & (np.abs(v['pmDE'] - pm0[1]) < 0.75)
+        n_ap, n_bg = (vin & vap).sum(), (vin & vann).sum() * sc
+        out.update(virac_N=int(n_ap), virac_B=round(float(n_bg), 2),
+                   virac_z=round(float((n_ap - n_bg) / np.sqrt(max(n_bg, 1))), 2),
+                   virac_n_ap_all=int(vap.sum()))
+        # median PM of aperture stars within 1.5 mas/yr of the Gaia PM
+        near = vap & (np.abs(v['pmRA'] - pm0[0]) < 1.5) & (np.abs(v['pmDE'] - pm0[1]) < 1.5)
+        if near.sum() >= 3:
+            out['virac_pm_med'] = f"{np.median(v['pmRA'][near]):+.2f},{np.median(v['pmDE'][near]):+.2f}"
+        bins = (np.arange(pm0[0] - 8, pm0[0] + 8.01, 0.5), np.arange(pm0[1] - 8, pm0[1] + 8.01, 0.5))
+        zmap, Ha, Hb = pm_excess_map(v['pmRA'][vap], v['pmDE'][vap], v['pmRA'][vann], v['pmDE'][vann], sc, bins)
+        imax = np.unravel_index(np.argmax(zmap), zmap.shape)
+        out.update(virac_zmap_max=round(float(zmap.max()), 2),
+                   virac_pm_at_max=f'{bins[0][imax[0]] + 0.25:+.2f},{bins[1][imax[1]] + 0.25:+.2f}')
+    except Exception as ex:  # outside VVV/VVVX coverage or service failure
         v = None
-        out.update(virac_n_ap=0, virac_z_at_gaia_pm=np.nan, virac_z_max=np.nan, virac_note=repr(ex)[:80])
+        out.update(virac_N=0, virac_z=np.nan, virac_note=repr(ex)[:100])
 
     if plot:
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig, ax = plt.subplots(1, 6, figsize=(24, 4))
+        fig, ax = plt.subplots(1, 7, figsize=(28, 4))
         m = inpm & incmd
         ax[0].scatter(x[m], y[m], s=4, c='k'); ax[0].add_patch(plt.Circle((0, 0), r_ap, fill=False, ec='r'))
         ax[0].set_aspect('equal'); ax[0].set_xlim(R_OUT, -R_OUT); ax[0].set_ylim(-R_OUT, R_OUT)
@@ -159,31 +167,29 @@ def vet_one(t, plot=False, tag=''):
             ax[2].plot(loc[:, 1] + e, loc[:, 0] + dm + cmdfilter.R_G * e, 'b-')
         ax[2].invert_yaxis(); ax[2].set_xlabel('BP-RP'); ax[2].set_title(f'Gaia CMD, PM-selected ({cmd})')
         if v is not None:
-            ext = [bins[0][0] - vfield[0], bins[0][-1] - vfield[0], bins[1][0] - vfield[1], bins[1][-1] - vfield[1]]
-            ax[3].imshow(z.T, origin='lower', extent=ext, cmap='RdBu_r', vmin=-5, vmax=5)
-            ax[3].plot(*dpm_gaia, 'k+', ms=15)
-            ax[3].set_title(f"VIRAC PM excess z (+ = Gaia offset) {out['virac_z_at_gaia_pm']}")
-            ax[3].set_xlabel('Δpmra vs field'); ax[3].set_xlim(-8, 8); ax[3].set_ylim(-8, 8)
-            jk = v['Jmag'] - v['Ksmag']
-            ax[4].scatter(jk[vann][::3], v['Ksmag'][vann][::3], s=1, c='0.7')
-            ax[4].scatter(jk[vap], v['Ksmag'][vap], s=6, c='r'); ax[4].invert_yaxis()
-            ax[4].set_xlabel('J-Ks'); ax[4].set_title('VIRAC CMD, aperture (red)')
-        if vv is not None and 'r' in vv:
-            jk = vv['Jmag3'] - vv['Ksmag3']
-            a_, n_ = vv['r'] < r_ap, (vv['r'] > R_ANN) & (vv['r'] < R_OUT)
-            ax[3].scatter(vv['x'][vv['Ksmag3'] < 14], vv['y'][vv['Ksmag3'] < 14], s=1, c='k')
+            vin = (np.abs(v['pmRA'] - pm0[0]) < 0.75) & (np.abs(v['pmDE'] - pm0[1]) < 0.75)
+            ax[3].scatter(v['x'][vin], v['y'][vin], s=4, c='k')
             ax[3].add_patch(plt.Circle((0, 0), r_ap, fill=False, ec='r')); ax[3].set_aspect('equal')
             ax[3].set_xlim(R_OUT, -R_OUT); ax[3].set_ylim(-R_OUT, R_OUT)
-            ax[3].set_title(f"VVV Ks<14 map, z={out.get('vvv_ks14_z')}")
-            ax[4].scatter(jk[n_][::4], vv['Ksmag3'][n_][::4], s=1, c='0.7')
-            ax[4].scatter(jk[a_], vv['Ksmag3'][a_], s=5, c='r'); ax[4].invert_yaxis()
-            ax[4].set_xlabel('J-Ks'); ax[4].set_title('VVV CMD: aperture (red), annulus/4')
+            ax[3].set_title(f"VIRAC2 same-PM stars, z={out.get('virac_z')}")
+            ext = [bins[0][0], bins[0][-1], bins[1][0], bins[1][-1]]
+            ax[4].imshow(zmap.T, origin='lower', extent=ext, cmap='RdBu_r', vmin=-5, vmax=5, aspect='auto')
+            ax[4].plot(*pm0, 'k+', ms=15)
+            ax[4].set_title('VIRAC2 PM excess, ap - ann (+ = Gaia PM)'); ax[4].set_xlabel('pmra'); ax[4].set_ylabel('pmdec')
+            jk = v['Jmag'] - v['Ksmag']
+            vap_, vann_ = v['r'] < r_ap, (v['r'] > R_ANN) & (v['r'] < R_OUT)
+            ax[5].scatter(jk[vin & vann_], v['Ksmag'][vin & vann_], s=2, c='0.7')
+            ax[5].scatter(jk[vin & vap_], v['Ksmag'][vin & vap_], s=8, c='r'); ax[5].invert_yaxis()
+            ax[5].set_xlabel('J-Ks'); ax[5].set_title('VIRAC2 CMD, same-PM: ap (red), annulus')
             rr = np.arange(0, R_OUT + 0.01, 0.5)
-            dens = np.histogram(vv['r'][vv['Ksmag3'] < 14], rr)[0] / (np.pi * np.diff(rr ** 2))
-            ax[5].step(rr[1:], dens, 'k-', label='VVV Ks<14')
-            dg = np.histogram(r[inpm & incmd], rr)[0] / (np.pi * np.diff(rr ** 2))
-            ax[5].step(rr[1:], dg * dens[-6:].mean() / max(dg[-6:].mean(), 1e-3), 'r-', label='Gaia PM+CMD (scaled)')
-            ax[5].set_xlabel("r (')"); ax[5].legend(fontsize=7); ax[5].set_title('radial profiles')
+            area = np.pi * np.diff(rr ** 2)
+            dv = np.histogram(v['r'][vin], rr)[0] / area
+            dg = np.histogram(r[inpm & incmd], rr)[0] / area
+            ax[6].step(rr[1:], dv / max(dv[-6:].mean(), 1e-3), 'k-', label='VIRAC2 same-PM')
+            ax[6].step(rr[1:], dg / max(dg[-6:].mean(), 1e-3), 'r-', label='Gaia PM+CMD')
+            ax[6].axhline(1, color='0.6', lw=0.5)
+            ax[6].set_xlabel("r (')"); ax[6].set_ylabel('density / outer'); ax[6].legend(fontsize=7)
+            ax[6].set_title('radial profiles')
         fig.suptitle(f"{tag} {out['name']} l={l:.3f} b={b:.3f} pm=({pm0[0]:.2f},{pm0[1]:.2f}) z_det={t.get('z', '')}")
         fig.tight_layout()
         os.makedirs(PLOTS, exist_ok=True)

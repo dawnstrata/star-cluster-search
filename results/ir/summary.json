@@ -1,0 +1,115 @@
+{
+ "n_tiles": 34,
+ "area_deg2": 28.54,
+ "stars_searched": 13287695,
+ "bytes_streamed": 2866597395,
+ "peaks_search": 27773,
+ "peaks_control": 25369,
+ "z_threshold_control_le1": null,
+ "z_threshold_control_le1_Q3": 11.25,
+ "known_gc_in_area": 5,
+ "known_gc_recovered_at_threshold": 3,
+ "known_gc_recovered_z6": 5,
+ "hr23_in_area": 86,
+ "hr23_recovered_at_threshold": 9,
+ "hr23_recovered_z6": 49,
+ "n_injected": 60,
+ "completeness_at_threshold": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   2,
+   10
+  ],
+  "70": [
+   4,
+   8
+  ]
+ },
+ "completeness_z_only": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   2,
+   10
+  ],
+  "70": [
+   4,
+   8
+  ]
+ },
+ "n_candidates": 55,
+ "zonly_threshold": null,
+ "zonly_n_candidates": 41,
+ "zonly_n_control": 3,
+ "zonly_known_gc_recovered": 0,
+ "zonly_completeness": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   0,
+   10
+  ],
+  "70": [
+   0,
+   8
+  ]
+ },
+ "n_control_unmatched_at_threshold": 0,
+ "n_subthreshold_search": 20,
+ "n_subthreshold_control": 3
+}
