@@ -366,6 +366,45 @@ PM. Each region was re-analysed with the Sgr A* reflex PM (−3.16, −5.59) vet
 - **What would fix it:** a background model where the expected count in each PM cell scales with the local total
   star density on the same spatial scale as the box, rather than a 30′ shuffle.
 
+## A local-ratio background: lower thresholds, same null (`--bg ratio`)
+
+The box background (16′ × 3.5 mas/yr) cannot follow extinction holes on arcminute scales. Bulge giants seen through
+those holes produce most of the high-z control peaks, and that drives the thresholds up to z ≈ 10–11.
+
+`src/search.py --bg ratio` instead takes the *shape* of the PM distribution from the big sky box, and the
+*normalisation* from the same small aperture at neighbouring PMs (a 6.5 mas/yr window minus the PM box). A dust hole
+raises every PM cell in the aperture together, so it cancels.
+
+Two fixes were needed, both found by looking at the candidate list and both applied identically to search and
+control:
+- **Box fallback.** Where the neighbouring-PM normalisation rests on fewer than 20 stars, the box estimate is used
+  instead (`ratio_min`). Otherwise B is often 0, and 8 stars become "z = 12".
+- **`analyze.py --min-n 12`.** This drops unmatched peaks of fewer than 12 stars, which sit in the far PM tails where
+  every background estimate is ≈ 0. The injections do not record N, so completeness at n ≤ 12 is an upper bound.
+
+All 125 tiles were re-streamed with the guarded ratio background (`scan/tiles_ratio/`), and 108 clusters were
+re-injected (`results/ratio/injections.csv`). Results are in `results/ratio_n12/{pilot,west,north}/`.
+
+| field | threshold z (control ≤ 1), box → ratio | known GCs recovered at threshold | unmatched candidates |
+|---|---|---|---|
+| pilot | 9.75 → **8.0** | 6/7 | 1: **S1** (= young HSC_100, recovered blind again) |
+| west | 11.0 → **7.25** | 8/9 | 3: two are NGC 6404 (5.3′, same PM) and HSC_2977 (11′, same PM) recovered blind; one at the bulge-reflex PM |
+| north | 10.5 → **7.25** | 5/5 | 2: one 4′ from UBC 1007 (PM off by 0.7 mas/yr); one unexplained |
+
+Completeness at threshold (pilot injection tiles) is 13/22 at 70 members, 9/12 at 45, 5/12 at 20 and 4/15 at 16.
+The box background gave 12/21, 7/10, 7/22 and 0/12 at its higher thresholds. So the gain is lower thresholds and
+better recovery of 16–45-member clusters, not a new population.
+
+The two unexplained peaks are:
+- **(l, b) = (350.88, −4.36)**: 13 stars, PM (−3.75, −6.25), BP−RP 3.0. It is 0.9 mas/yr from the Sgr A* reflex
+  PM, so it is most likely another bulge window.
+- **(9.18, +1.54)**: 16 stars, PM (+1.25, +0.75), G ≈ 18.1, BP−RP 2.1, Q = 14. It is 8′ from UFMG 75, but at a
+  different PM.
+
+The control allows up to one such peak per field, so neither is a detection. The second is worth a look in
+VIRAC2. **The ratio background changes the thresholds, not the conclusion: no new globular cluster in 112 deg² of
+the Gaia bulge.**
+
 ## Next steps (not done)
 
 1. **Near-IR thresholds per PM region:** exclude or down-weight the bulge-mean PM cell, then re-derive the threshold

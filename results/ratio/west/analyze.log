@@ -1,0 +1,161 @@
+{
+ "n_tiles": 46,
+ "area_deg2": 38.61,
+ "stars_searched": 8976389,
+ "bytes_streamed": 3162099279,
+ "peaks_search": 7312,
+ "peaks_control": 6954,
+ "z_threshold_control_le1": 7.25,
+ "z_threshold_control_le1_Q3": 7.25,
+ "known_gc_in_area": 9,
+ "known_gc_recovered_at_threshold": 8,
+ "known_gc_recovered_z6": 8,
+ "hr23_in_area": 57,
+ "hr23_recovered_at_threshold": 13,
+ "hr23_recovered_z6": 17,
+ "n_injected": 108,
+ "completeness_at_threshold": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   1,
+   12
+  ],
+  "20": [
+   12,
+   22
+  ],
+  "30": [
+   11,
+   16
+  ],
+  "45": [
+   9,
+   10
+  ],
+  "70": [
+   14,
+   21
+  ]
+ },
+ "completeness_z_only": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   3,
+   12
+  ],
+  "20": [
+   13,
+   22
+  ],
+  "30": [
+   12,
+   16
+  ],
+  "45": [
+   9,
+   10
+  ],
+  "70": [
+   21,
+   21
+  ]
+ },
+ "n_candidates": 9,
+ "zonly_threshold": 7.25,
+ "zonly_n_candidates": 12,
+ "zonly_n_control": 0,
+ "zonly_known_gc_recovered": 8,
+ "zonly_completeness": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   3,
+   12
+  ],
+  "20": [
+   13,
+   22
+  ],
+  "30": [
+   12,
+   16
+  ],
+  "45": [
+   9,
+   10
+  ],
+  "70": [
+   21,
+   21
+  ]
+ },
+ "n_control_unmatched_at_threshold": 0,
+ "n_subthreshold_search": 25,
+ "n_subthreshold_control": 19
+}
+
+FA curve (unmatched peaks above z): z search control | Q>=3: search control
+  4.50   6563   6252 |   6537   6241
+  5.00   1462   1336 |   1457   1336
+  5.50    292    263 |    288    263
+  6.00     69     48 |     65     48
+  6.50     25     10 |     22     10
+  7.00     13      2 |     10      2
+  7.50     10      0 |      7      0
+  8.00      8      0 |      5      0
+  8.50      8      0 |      5      0
+  9.00      8      0 |      5      0
+  9.50      8      0 |      5      0
+ 10.00      8      0 |      5      0
+ 10.50      8      0 |      5      0
+ 11.00      8      0 |      5      0
+ 11.50      6      0 |      3      0
+ 12.00      3      0 |      1      0
+ 12.50      3      0 |      1      0
+ 13.00      2      0 |      0      0
+ 13.50      0      0 |      0      0
+ 14.00      0      0 |      0      0
+ 14.50      0      0 |      0      0
+ 15.00      0      0 |      0      0
+
+Known GCs:
+  NGC 6380             Vasiliev+Baumgardt2021   l=350.182 b= -3.420 z= 37.0 Q=11.16 all
+  Ton 2                Vasiliev+Baumgardt2021   l=350.797 b= -3.423 z= 37.0 Q=54.71 all
+  NGC 6522             Vasiliev+Baumgardt2021   l=  1.025 b= -3.926 z= 29.6 Q=256.48 all
+  NGC 6453             Vasiliev+Baumgardt2021   l=355.717 b= -3.872 z= 26.6 Q=156.2 all
+  NGC 6528             Vasiliev+Baumgardt2021   l=  1.138 b= -4.174 z= 17.5 Q=60.7 all
+  Djorg 1              Vasiliev+Baumgardt2021   l=356.675 b= -2.482 z= 13.9 Q=55.03 all
+  Gran 1               Vasiliev+Baumgardt2021   l=358.768 b= -3.978 z= 11.5 Q=241.93 all
+  Terzan 6             Vasiliev+Baumgardt2021   l=358.572 b= -2.161 z= 10.8 Q=48.65 all
+  [MGA2017] 22         SIMBAD                   l=356.828 b= -2.729 z=  0.0 Q= 
+
+Top candidates:
+  l=355.839 b=-1.488 pm=(-0.25,-1.25) z=12.7 N=10 B=0.0 box=4 mr_dm14_e1.0 Q=3.0 zsky=-1.2 near FoF_282 (3.7')
+  l=352.920 b=-3.364 pm=(-1.25,-4.25) z=12.0 N=9 B=0.0 box=4 mr_dm14_e2.5 Q=13.1 zsky=20.1 near NGC  6400 (21.5')
+  l=355.700 b=-1.262 pm=(0.25,-1.25) z=12.0 N=9 B=0.0 box=2 mp_dm14_e1.0 Q=3.5 zsky=-0.1 near NGC_6404 (5.4')
+  l=359.810 b=-4.828 pm=(5.25,-6.25) z=11.2 N=8 B=0.0 box=4 mp_dm15_e0.5 Q=110.0 zsky=19.7 near HSC_2984 (20.1')
+  l=353.588 b=-1.295 pm=(-1.25,-2.75) z=11.2 N=8 B=0.0 box=4 mr_dm15_e0.5 Q=3.9 zsky=1.1 near OC_0689 (7.7')
+  l=358.077 b=-2.698 pm=(-2.25,-7.75) z=7.8 N=8 B=0.1 box=4 mr_dm14_e2.5 Q=20.2 zsky=-5.3 near Minni 29 (21.0')
+  l=350.943 b=-1.892 pm=(-0.25,-2.25) z=7.6 N=21 B=2.1 box=4 mr_dm15_e1.5 Q=11.0 zsky=-0.8 near Karhula 15 (19.6')
+  l=358.550 b=-1.473 pm=(-0.25,-2.25) z=7.3 N=40 B=9.4 box=4 mp_dm14_e1.5 Q=11.0 zsky=1.0 near HSC_2977 (11.1')
+  l=356.167 b=-1.228 pm=(0.25,-1.25) z=7.3 N=10 B=0.2 box=4 mr_dm15_e1.0 Q=5.4 zsky=-3.5 near [MGA2017] 67 (9.9')

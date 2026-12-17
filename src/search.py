@@ -42,7 +42,8 @@ HP_Q = HEALPix(nside=NSIDE_Q, order='nested', frame='icrs')
 
 CFG = dict(gmax=19.5, ruwe_max=1.4, plx_far=0.25, plx_nsig=2.0,
            sky_pix=1.0, pm_bin=0.5, sky_boxes=(2, 4), pm_box=3, bg_box=16, bg_pm_box=7, min_n=8,
-           z_store=4.5, min_excess=4, merge_sky=2.5, merge_pm=1.5, shuffle_cell=30.0)
+           z_store=4.5, min_excess=4, merge_sky=2.5, merge_pm=1.5, shuffle_cell=30.0,
+           bg_mode='box', pm_broad=13, ratio_min=20)
 COLS = ['ra', 'dec', 'parallax', 'parallax_error', 'pmra', 'pmdec', 'pmra_error', 'pmdec_error',
         'phot_g_mean_mag', 'bp_rp', 'ruwe']
 
@@ -171,11 +172,29 @@ def detect(s, mask, grid, tag):
     Hp = ndimage.uniform_filter(H, size=(1, 1, pmb, pmb), mode='constant') * pmb * pmb
     bgb, bgp = CFG['bg_box'], CFG['bg_pm_box']
     Bbox = ndimage.uniform_filter(H, size=(bgb, bgb, bgp, bgp), mode='nearest') * bgb * bgb * bgp * bgp
+    if CFG.get('bg_mode', 'box') == 'ratio':
+        pbr = CFG['pm_broad']
+        Hbr = ndimage.uniform_filter(H, size=(1, 1, pbr, pbr), mode='constant') * pbr * pbr
+        Cbox = ndimage.uniform_filter(Hp, size=(bgb, bgb, 1, 1), mode='nearest') * bgb * bgb
+        Pbox = ndimage.uniform_filter(Hbr, size=(bgb, bgb, 1, 1), mode='nearest') * bgb * bgb
     peaks = []
     for sb in CFG['sky_boxes']:
         N = ndimage.uniform_filter(Hp, size=(sb, sb, 1, 1), mode='constant') * sb * sb
         N = np.rint(N)
-        B = (Bbox - N) * (sb * sb * pmb * pmb) / (bgb * bgb * bgp * bgp - sb * sb * pmb * pmb)
+        if CFG.get('bg_mode', 'box') == 'ratio':
+            # ratio estimator: the PM-distribution shape comes from the big sky box, the normalisation from the same
+            # small sky box at neighbouring PMs (a broad PM window minus the PM box itself). Extinction holes and
+            # small-scale density changes raise every PM cell in the small box together, so they cancel.
+            Lbr = ndimage.uniform_filter(Hbr, size=(sb, sb, 1, 1), mode='constant') * sb * sb
+            C1 = Cbox - N                       # big box, same PM box, aperture excluded
+            Pbr = (Pbox - Lbr) - C1             # big box, broad PM window minus PM box, aperture excluded
+            B = np.maximum(Lbr - N, 0) * C1 / np.maximum(Pbr, 1)
+            # low-count guard: where the neighbouring-PM normalisation rests on fewer than ratio_min stars it is
+            # Poisson-noisy (often 0, giving B=0 and spurious z for N~8); fall back to the box estimate there.
+            Bb = (Bbox - N) * (sb * sb * pmb * pmb) / (bgb * bgb * bgp * bgp - sb * sb * pmb * pmb)
+            B = np.where(Lbr - N < CFG['ratio_min'], Bb, B)
+        else:
+            B = (Bbox - N) * (sb * sb * pmb * pmb) / (bgb * bgb * bgp * bgp - sb * sb * pmb * pmb)
         pre = (N >= CFG['min_n']) & (N - B >= CFG['min_excess']) & (N - B > 3 * np.sqrt(np.maximum(B, 1)))
         if not pre.any():
             continue
@@ -327,7 +346,12 @@ if __name__ == '__main__':
     ap.add_argument('--brange', nargs=2, type=float)
     ap.add_argument('--tile', type=int)
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--bg', choices=['box', 'ratio'], default='box', help='background estimator (see detect)')
+    ap.add_argument('--tile-dir', default=None, help='output folder for tile JSONs (default scan/tiles)')
     a = ap.parse_args()
+    CFG['bg_mode'] = a.bg
+    if a.tile_dir:
+        TILE_DIR = os.path.abspath(a.tile_dir)
     tiles = [a.tile] if a.tile is not None else tiles_in_box(a.lrange[0], a.lrange[1], a.brange[0], a.brange[1])
     print(f'{len(tiles)} tiles', flush=True)
     for i, t in enumerate(tiles):

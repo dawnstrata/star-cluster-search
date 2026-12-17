@@ -78,14 +78,19 @@ def main():
     ap.add_argument('--per-round', type=int, default=3)
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--survey', choices=['gaia', 'ir'], default='gaia')
+    ap.add_argument('--bg', choices=['box', 'ratio'], default='box', help='detector background estimator')
+    ap.add_argument('--out', default=None, help='output CSV (appended)')
     a = ap.parse_args()
     global OUT
+    S.CFG['bg_mode'] = a.bg
     if a.survey == 'ir':
         import search_ir as I
         OUT = os.path.join(S.ROOT, 'results', 'injections_ir.csv')
         passes = I.ir_passes()
     else:
         passes = None
+    if a.out:
+        OUT = os.path.abspath(a.out)
     rng = np.random.default_rng(a.seed)
     known = load_known()
     new = not os.path.exists(OUT)

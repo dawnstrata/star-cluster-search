@@ -32,6 +32,7 @@ def match_known(l, b, known, min_r=3.0, max_r=10.0):
 
 TILES = S.TILE_DIR
 VETO = None
+MIN_N = 0
 INJ = os.path.join(RES, 'injections.csv')
 
 
@@ -67,6 +68,11 @@ def main():
         vx, vy, vr = VETO
         for kind in rows:
             rows[kind] = [p for p in rows[kind] if np.hypot(p['pmra'] - vx, p['pmdec'] - vy) > vr]
+    # optional floor on the aperture count N, applied identically to search and control: removes the 8-11-star
+    # peaks in the far tails of the PM distribution, where every background estimate is ~0 and z is meaningless
+    if MIN_N:
+        for kind in rows:
+            rows[kind] = [p for p in rows[kind] if p['N'] >= MIN_N or p['known']]
     # --- false-alarm calibration: unmatched peaks above z (and Q) in search vs control
     def count(kind, z, qmin=0):
         return sum(1 for p in rows[kind] if not p['known'] and p['z'] >= z and (p['Q'] or 0) >= qmin)
@@ -250,7 +256,9 @@ if __name__ == '__main__':
     ap.add_argument('--out', default=RES, help='output folder')
     ap.add_argument('--inj', default=None, help='injection CSV (default: <out>/injections.csv)')
     ap.add_argument('--veto-pm', default=None, help='pmra,pmdec,radius (mas/yr): drop peaks in this PM disc, e.g. -3.16,-5.59,1.0')
+    ap.add_argument('--min-n', type=int, default=0, help='drop unmatched peaks with fewer than this many stars (search and control)')
     a = ap.parse_args()
+    MIN_N = a.min_n
     VETO = tuple(float(x) for x in a.veto_pm.split(',')) if a.veto_pm else None
     TILES, RES = os.path.abspath(a.tiles), os.path.abspath(a.out)
     INJ = a.inj or os.path.join(RES, 'injections.csv')
