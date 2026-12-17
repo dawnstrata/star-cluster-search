@@ -39,6 +39,10 @@ its significance. Null results are reported as results.
     cluster 2189).
   - **One good new young-cluster candidate, IR7.374+0.619,** confirmed independently by Gaia. See
     [Near-IR strip](#near-ir-virac2-pilot-of-the-dusty-strip).
+- **Gaia extension (2026-12-17 night): two more bulge fields, 74 deg², 15.8 M stars, null.** 13 of 14 known GCs
+  were recovered blind. The only excess (8 peaks in the west field) sits exactly at the Galactic-centre reflex PM,
+  so it is bulge giants seen through dust holes, not clusters. See
+  [Gaia extension](#gaia-extension-two-more-bulge-fields-null).
 
 ## Using this if you are searching too
 
@@ -313,6 +317,30 @@ and "all". Results are in [`results/ir/`](results/ir/), and tile JSONs in `scan/
   the cut it is 0.37 mas.
 - Near-IR peaks at the bulge mean PM are extinction structure. Distinct-PM peaks are where the clusters are,
   and in the plane they are young.
+
+## Gaia extension: two more bulge fields (null)
+
+The Gaia pipeline was run unchanged on two new fields. Each was analysed separately, with its own threshold calibrated
+on its own shuffled-PM control (≤ 1 unmatched control peak). The SIMBAD cluster list was extended to cover both.
+
+| field | tiles | area | stars | known GCs recovered | threshold (Q ≥ 3) | peaks above, search / control | verdict |
+|---|---|---|---|---|---|---|---|
+| west, l −10° to 1°, b −4.5° to −1° | 46 | 38.6 deg² | 9.0 M | 8 / 9 (NGC 6380, Ton 2, NGC 6522, 6453, 6528, Djorg 1, Gran 1, Terzan 6) | z ≥ 9.0 | 8 / 1 | null (see below) |
+| north, l 1° to 11°, b +1° to +4.5° | 42 | 35.3 deg² | 6.8 M | 5 / 5 (NGC 6401, Pal 6, NGC 6440, Terzan 5, Gran 5) | z ≥ 10.5 | 0 / 1 | null |
+
+The 8 peaks in the west field look like an excess at first. They are not clusters. All 8 lie in one patch
+(l 351–354.5°, b −1.6° to −2.9°), all have PM within 0.6 mas/yr of (−3.25, −5.75), and all are red giants
+(median BP−RP ≈ 2.9, G ≈ 18.6). That PM is the reflex motion of the Galactic centre (Sgr A*: −3.16, −5.59 mas/yr),
+so these are bulge giants seen through holes in the dust. The disc foreground in the same cones has a median PM
+near (−1.9, −4.0). The shuffled-PM control keeps the PM distribution within each 30′ cell, so it cannot cancel PM
+structure that changes on scales smaller than a cell. It is the same failure seen in the VIRAC2 strip, where 50 of 55
+peaks sat at the bulge mean PM.
+
+**Lesson.** In bulge fields, veto (or model separately) the Sgr A* reflex PM cell before thresholding. A PM-dependent
+background model would handle this better than a shuffled control.
+
+Outputs: `results/gaia_west/`, `results/gaia_north/` (summary.json, FA curve, known recovery, candidates,
+validation.png).
 
 ## Next steps (not done)
 

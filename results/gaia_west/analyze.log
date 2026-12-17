@@ -1,0 +1,160 @@
+{
+ "n_tiles": 46,
+ "area_deg2": 38.61,
+ "stars_searched": 8976389,
+ "bytes_streamed": 1898100643,
+ "peaks_search": 17836,
+ "peaks_control": 16863,
+ "z_threshold_control_le1": 11.0,
+ "z_threshold_control_le1_Q3": 9.0,
+ "known_gc_in_area": 9,
+ "known_gc_recovered_at_threshold": 8,
+ "known_gc_recovered_z6": 8,
+ "hr23_in_area": 57,
+ "hr23_recovered_at_threshold": 10,
+ "hr23_recovered_z6": 22,
+ "n_injected": 108,
+ "completeness_at_threshold": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   0,
+   12
+  ],
+  "20": [
+   7,
+   22
+  ],
+  "30": [
+   6,
+   16
+  ],
+  "45": [
+   7,
+   10
+  ],
+  "70": [
+   13,
+   21
+  ]
+ },
+ "completeness_z_only": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   2,
+   12
+  ],
+  "20": [
+   7,
+   22
+  ],
+  "30": [
+   7,
+   16
+  ],
+  "45": [
+   7,
+   10
+  ],
+  "70": [
+   20,
+   21
+  ]
+ },
+ "n_candidates": 8,
+ "zonly_threshold": 11.0,
+ "zonly_n_candidates": 0,
+ "zonly_n_control": 1,
+ "zonly_known_gc_recovered": 8,
+ "zonly_completeness": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   2,
+   12
+  ],
+  "20": [
+   3,
+   22
+  ],
+  "30": [
+   2,
+   16
+  ],
+  "45": [
+   5,
+   10
+  ],
+  "70": [
+   19,
+   21
+  ]
+ },
+ "n_control_unmatched_at_threshold": 1,
+ "n_subthreshold_search": 31,
+ "n_subthreshold_control": 11
+}
+
+FA curve (unmatched peaks above z): z search control | Q>=3: search control
+  4.50  15957  15061 |  12886  11874
+  5.00   7233   6670 |   5570   4955
+  5.50   3244   2870 |   2314   1957
+  6.00   1503   1260 |    957    748
+  6.50    715    612 |    414    302
+  7.00    362    274 |    182    107
+  7.50    186    128 |     86     40
+  8.00     85     39 |     39     12
+  8.50     41     20 |     20      6
+  9.00     18      9 |      8      1
+  9.50      7      5 |      4      1
+ 10.00      3      2 |      2      1
+ 10.50      1      2 |      1      1
+ 11.00      0      1 |      0      1
+ 11.50      0      1 |      0      1
+ 12.00      0      0 |      0      0
+ 12.50      0      0 |      0      0
+ 13.00      0      0 |      0      0
+ 13.50      0      0 |      0      0
+ 14.00      0      0 |      0      0
+ 14.50      0      0 |      0      0
+ 15.00      0      0 |      0      0
+
+Known GCs:
+  NGC 6380             Vasiliev+Baumgardt2021   l=350.182 b= -3.420 z= 37.0 Q=8.15 all
+  Ton 2                Vasiliev+Baumgardt2021   l=350.797 b= -3.423 z= 37.0 Q=24.6 all
+  NGC 6522             Vasiliev+Baumgardt2021   l=  1.025 b= -3.926 z= 31.1 Q=295.51 mp_dm15_e0.5
+  NGC 6453             Vasiliev+Baumgardt2021   l=355.717 b= -3.872 z= 26.2 Q=155.28 all
+  NGC 6528             Vasiliev+Baumgardt2021   l=  1.138 b= -4.174 z= 16.5 Q=59.3 all
+  Djorg 1              Vasiliev+Baumgardt2021   l=356.675 b= -2.482 z= 15.1 Q=20.87 all
+  Gran 1               Vasiliev+Baumgardt2021   l=358.768 b= -3.978 z= 12.1 Q=284.81 mp_dm14_e1.5
+  Terzan 6             Vasiliev+Baumgardt2021   l=358.572 b= -2.161 z= 11.9 Q=12.09 all
+  [MGA2017] 22         SIMBAD                   l=356.828 b= -2.729 z=  5.3 Q=3.77 mr_dm14_e2.0
+
+Top candidates:
+  l=352.426 b=-1.786 pm=(-3.25,-5.75) z=10.5 N=97 B=26.4 box=4 mp_dm14_e2.0 Q=3.1 zsky=14.7 near CWNU_3977 (7.2')
+  l=352.471 b=-1.945 pm=(-3.25,-4.75) z=10.3 N=72 B=15.6 box=4 mp_dm15_e1.5 Q=3.3 zsky=19.7 near CWNU_3977 (3.8')
+  l=352.855 b=-2.888 pm=(-3.25,-5.75) z=10.0 N=77 B=18.8 box=4 mp_dm14_e1.5 Q=3.1 zsky=14.6 near Cl Ruprecht  127 (23.1')
+  l=351.121 b=-2.305 pm=(-3.25,-5.75) z=9.6 N=48 B=7.9 box=4 mr_dm15_e1.5 Q=3.2 zsky=14.6 near [FSC2019] UFMG 22 (7.2')
+  l=354.164 b=-1.567 pm=(-4.25,-6.75) z=9.3 N=47 B=8.1 box=4 mp_dm15_e2.0 Q=4.1 zsky=16.3 near CWNU 50 (4.0')
+  l=351.976 b=-1.819 pm=(-3.75,-5.75) z=9.3 N=72 B=18.9 box=4 mp_dm15_e2.0 Q=3.7 zsky=10.0 near VVV 120 (15.9')
+  l=354.431 b=-1.601 pm=(-4.25,-6.25) z=9.1 N=34 B=4.1 box=4 mr_dm15_e1.5 Q=4.4 zsky=19.8 near 1282 (9.3')
+  l=353.238 b=-1.961 pm=(-3.75,-5.75) z=9.1 N=93 B=30.3 box=4 mr_dm15_e1.5 Q=3.6 zsky=8.8 near VVV 123 (3.6')
