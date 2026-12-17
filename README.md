@@ -342,6 +342,30 @@ background model would handle this better than a shuffled control.
 Outputs: `results/gaia_west/`, `results/gaia_north/` (summary.json, FA curve, known recovery, candidates,
 validation.png).
 
+### Does a bulge-PM veto rescue the threshold? (mostly no)
+
+`src/analyze.py --veto-pm=pmra,pmdec,r` drops every peak, in search and control alike, within r mas/yr of a given
+PM. Each region was re-analysed with the Sgr A* reflex PM (−3.16, −5.59) vetoed at r = 1.0 and r = 2.5 mas/yr
+(≈ the bulge's PM dispersion at 8 kpc). Outputs: `results/veto/`, `results/veto25/`.
+
+| region | threshold Q ≥ 3, no veto | r = 2.5 veto | candidates above, r = 2.5 | known GCs recovered, r = 2.5 |
+|---|---|---|---|---|
+| Gaia pilot (l 1–11, b −4.5 to −1) | 9.5 | 9.5 | 1: **S1** only | 5 / 7 |
+| Gaia west | 9.0 | 9.0 | 0 (the 8 bulge-reflex peaks are gone) | 6 / 9 |
+| Gaia north | 10.5 | 10.5 | 0 | 3 / 5 |
+| VIRAC2 strip | 11.25 | 10.0 | 13 | 3 / 5 |
+
+- **In Gaia, the veto cleanly removes the false excess.** S1, the known young group, is then the only peak left in
+  74 + 31 deg².
+- **In the VIRAC2 strip it does not help.** The 13 surviving peaks mostly sit at the disc foreground's mean PM,
+  (−0.75 … −0.25, −1.75 … −1.25), or on the far edge of the bulge cloud, near (−5, −8). The only one at a distinct PM
+  is the Lagoon population. The real problem is that extinction modulates *every* populous PM cell on arcminute
+  scales.
+- **The veto costs GCs** whose PM lies near the bulge mean (e.g. Terzan 6, Gran 5). So it is a diagnostic, not a
+  fix.
+- **What would fix it:** a background model where the expected count in each PM cell scales with the local total
+  star density on the same spatial scale as the box, rather than a 30′ shuffle.
+
 ## Next steps (not done)
 
 1. **Near-IR thresholds per PM region:** exclude or down-weight the bulge-mean PM cell, then re-derive the threshold

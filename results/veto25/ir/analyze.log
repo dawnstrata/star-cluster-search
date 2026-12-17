@@ -1,0 +1,161 @@
+{
+ "n_tiles": 34,
+ "area_deg2": 28.54,
+ "stars_searched": 13287695,
+ "bytes_streamed": 2866597395,
+ "peaks_search": 17046,
+ "peaks_control": 14679,
+ "z_threshold_control_le1": 13.0,
+ "z_threshold_control_le1_Q3": 10.0,
+ "known_gc_in_area": 5,
+ "known_gc_recovered_at_threshold": 3,
+ "known_gc_recovered_z6": 4,
+ "hr23_in_area": 86,
+ "hr23_recovered_at_threshold": 10,
+ "hr23_recovered_z6": 49,
+ "n_injected": 60,
+ "completeness_at_threshold": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   4,
+   10
+  ],
+  "70": [
+   6,
+   8
+  ]
+ },
+ "completeness_z_only": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   4,
+   10
+  ],
+  "70": [
+   6,
+   8
+  ]
+ },
+ "n_candidates": 13,
+ "zonly_threshold": 13.0,
+ "zonly_n_candidates": 5,
+ "zonly_n_control": 1,
+ "zonly_known_gc_recovered": 2,
+ "zonly_completeness": {
+  "8": [
+   0,
+   5
+  ],
+  "12": [
+   0,
+   14
+  ],
+  "16": [
+   0,
+   8
+  ],
+  "20": [
+   0,
+   6
+  ],
+  "30": [
+   0,
+   9
+  ],
+  "45": [
+   1,
+   10
+  ],
+  "70": [
+   3,
+   8
+  ]
+ },
+ "n_control_unmatched_at_threshold": 1,
+ "n_subthreshold_search": 17,
+ "n_subthreshold_control": 5
+}
+
+FA curve (unmatched peaks above z): z search control | Q>=3: search control
+  4.50  14183  12215 |  11132   7850
+  5.00   6884   6038 |   5469   3731
+  5.50   3344   3099 |   2623   1695
+  6.00   1724   1741 |   1309    783
+  6.50    966   1064 |    708    382
+  7.00    568    670 |    394    196
+  7.50    334    409 |    220     88
+  8.00    180    249 |    111     41
+  8.50    108    147 |     61     18
+  9.00     55     87 |     30      6
+  9.50     29     44 |     18      2
+ 10.00     18     29 |     13      1
+ 10.50     12     17 |      7      0
+ 11.00      7      7 |      4      0
+ 11.50      7      5 |      4      0
+ 12.00      6      5 |      4      0
+ 12.50      6      3 |      4      0
+ 13.00      5      1 |      3      0
+ 13.50      3      1 |      2      0
+ 14.00      3      0 |      2      0
+ 14.50      2      0 |      2      0
+ 15.00      2      0 |      2      0
+
+Known GCs:
+  UKS 1                Vasiliev+Baumgardt2021   l=  5.126 b=  0.764 z= 37.0 Q=15.89 jk2.4
+  NAME 2MASS-GC02      SIMBAD                   l=  9.782 b= -0.615 z= 37.0 Q=25.84 all
+  VVV CL001            Vasiliev+Baumgardt2021   l=  5.267 b=  0.780 z= 11.1 Q=11.53 jk1.8
+  Gran 5               SIMBAD                   l=  4.459 b=  1.838 z=  7.5 Q=20.31 jk0.9
+  Terzan 5             Harris2010               l=  3.810 b=  1.670 z=  4.8 Q=3.09 jk1.8
+
+Top candidates:
+  l=8.537 b=-0.247 pm=(-0.75,-1.25) z=22.7 N=152 B=11.0 box=4 jk2.1 Q=4.4 zsky=18.2 near Ryu 628 (4.2')
+  l=3.593 b=0.264 pm=(-0.75,-1.25) z=15.7 N=144 B=27.0 box=4 jk1.8 Q=5.4 zsky=8.2 near Cmg 470 (6.0')
+  l=5.977 b=-0.924 pm=(1.75,-1.75) z=13.4 N=79 B=10.6 box=4 jk1.2 Q=9.2 zsky=7.0 near NGC  6523 (10.2')
+  l=8.356 b=0.024 pm=(-0.75,-1.25) z=12.6 N=70 B=9.4 box=4 jk0.9 Q=4.2 zsky=7.7 near 2189 (8.2')
+  l=4.016 b=-0.377 pm=(-0.75,-2.25) z=11.0 N=87 B=20.0 box=4 jk1.5 Q=3.3 zsky=8.5 near CWNU_2379 (4.0')
+  l=10.417 b=0.744 pm=(-0.25,-1.25) z=10.9 N=38 B=3.1 box=4 jk3.0 Q=4.9 zsky=26.3 near HSC_135 (19.6')
+  l=2.726 b=0.097 pm=(-5.25,-8.75) z=10.7 N=77 B=16.6 box=4 jk3.3 Q=4.5 zsky=18.0 near Bica 26 (7.3')
+  l=2.743 b=0.197 pm=(-0.75,-1.75) z=10.4 N=67 B=13.2 box=4 jk2.1 Q=3.2 zsky=9.5 near LMR 11 (8.9')
+  l=8.820 b=-0.147 pm=(-0.25,-1.75) z=10.2 N=53 B=8.4 box=2 jk0.9 Q=7.2 zsky=3.5 near Ryu 632 (4.9')
+  l=5.922 b=0.507 pm=(-0.25,-1.75) z=10.2 N=29 B=1.8 box=4 jk3.0 Q=4.7 zsky=38.3 near 2164 (7.5')
+  l=4.542 b=-0.265 pm=(-5.25,-8.25) z=10.2 N=23 B=0.9 box=2 jk2.4 Q=6.6 zsky=24.7 near CWNU_488 (17.2')
+  l=8.520 b=-0.013 pm=(-0.25,-1.25) z=10.1 N=49 B=7.3 box=2 jk1.2 Q=3.6 zsky=7.8 near Ryu 628 (15.7')
+  l=3.140 b=-0.051 pm=(-4.75,-7.75) z=10.0 N=101 B=30.5 box=4 jk3.6 Q=3.6 zsky=13.4 near HSC_39 (8.2')

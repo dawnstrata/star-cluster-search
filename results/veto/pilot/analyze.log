@@ -1,0 +1,151 @@
+{
+ "n_tiles": 37,
+ "area_deg2": 31.05,
+ "stars_searched": 9248409,
+ "bytes_streamed": 1826939763,
+ "peaks_search": 12408,
+ "peaks_control": 11624,
+ "z_threshold_control_le1": 9.75,
+ "z_threshold_control_le1_Q3": 9.5,
+ "known_gc_in_area": 7,
+ "known_gc_recovered_at_threshold": 6,
+ "known_gc_recovered_z6": 7,
+ "hr23_in_area": 31,
+ "hr23_recovered_at_threshold": 4,
+ "hr23_recovered_z6": 13,
+ "n_injected": 108,
+ "completeness_at_threshold": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   0,
+   12
+  ],
+  "20": [
+   7,
+   22
+  ],
+  "30": [
+   4,
+   16
+  ],
+  "45": [
+   7,
+   10
+  ],
+  "70": [
+   12,
+   21
+  ]
+ },
+ "completeness_z_only": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   2,
+   12
+  ],
+  "20": [
+   7,
+   22
+  ],
+  "30": [
+   4,
+   16
+  ],
+  "45": [
+   7,
+   10
+  ],
+  "70": [
+   19,
+   21
+  ]
+ },
+ "n_candidates": 1,
+ "zonly_threshold": 9.75,
+ "zonly_n_candidates": 3,
+ "zonly_n_control": 1,
+ "zonly_known_gc_recovered": 6,
+ "zonly_completeness": {
+  "8": [
+   0,
+   14
+  ],
+  "12": [
+   1,
+   13
+  ],
+  "16": [
+   2,
+   12
+  ],
+  "20": [
+   6,
+   22
+  ],
+  "30": [
+   4,
+   16
+  ],
+  "45": [
+   6,
+   10
+  ],
+  "70": [
+   19,
+   21
+  ]
+ },
+ "n_control_unmatched_at_threshold": 1,
+ "n_subthreshold_search": 2,
+ "n_subthreshold_control": 4
+}
+
+FA curve (unmatched peaks above z): z search control | Q>=3: search control
+  4.50  11331  10501 |   9738   9058
+  5.00   4728   4122 |   3879   3384
+  5.50   1871   1581 |   1416   1210
+  6.00    724    619 |    493    425
+  6.50    296    250 |    180    155
+  7.00    127     93 |     67     45
+  7.50     56     42 |     23     20
+  8.00     19     23 |      6     11
+  8.50      9     12 |      3      5
+  9.00      4      7 |      1      5
+  9.50      4      2 |      1      1
+ 10.00      3      1 |      1      0
+ 10.50      2      1 |      0      0
+ 11.00      1      1 |      0      0
+ 11.50      1      1 |      0      0
+ 12.00      0      0 |      0      0
+ 12.50      0      0 |      0      0
+ 13.00      0      0 |      0      0
+ 13.50      0      0 |      0      0
+ 14.00      0      0 |      0      0
+ 14.50      0      0 |      0      0
+ 15.00      0      0 |      0      0
+
+Known GCs:
+  NGC 6544             Vasiliev+Baumgardt2021   l=  5.839 b= -2.204 z= 37.0 Q=5.32 all
+  NGC 6553             Vasiliev+Baumgardt2021   l=  5.252 b= -3.030 z= 37.0 Q=85.02 all
+  Terzan 12            Vasiliev+Baumgardt2021   l=  8.358 b= -2.101 z= 32.6 Q=269.08 all
+  Terzan 9             Vasiliev+Baumgardt2021   l=  3.603 b= -1.989 z= 23.7 Q=64.36 all
+  Terzan 10            Vasiliev+Baumgardt2021   l=  4.416 b= -1.868 z= 20.3 Q=168.99 all
+  NGC 6540             Vasiliev+Baumgardt2021   l=  3.285 b= -3.313 z= 12.1 Q=15.07 mp_dm14_e0.5
+  Djorg 2              Vasiliev+Baumgardt2021   l=  2.764 b= -2.509 z=  8.3 Q=35.54 mp_dm15_e1.0
+
+Top candidates:
+  l=6.652 b=-1.890 pm=(-0.75,-2.75) z=10.0 N=46 B=6.5 box=4 mr_dm15_e1.5 Q=10.2 zsky=4.0 near LMR 21 (18.8')

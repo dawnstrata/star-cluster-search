@@ -31,6 +31,7 @@ def match_known(l, b, known, min_r=3.0, max_r=10.0):
 
 
 TILES = S.TILE_DIR
+VETO = None
 INJ = os.path.join(RES, 'injections.csv')
 
 
@@ -60,6 +61,12 @@ def main():
                 p2['nearest_known'] = f"{known['name'][np.argmin(sep)]} ({np.min(sep):.1f}')"
                 rows[kind].append(p2)
 
+    # optional veto of one PM cell (e.g. the Sgr A* reflex PM, where bulge giants seen through dust holes pile up and the
+    # 30' shuffled control cannot cancel small-scale extinction structure); applied identically to search and control
+    if VETO:
+        vx, vy, vr = VETO
+        for kind in rows:
+            rows[kind] = [p for p in rows[kind] if np.hypot(p['pmra'] - vx, p['pmdec'] - vy) > vr]
     # --- false-alarm calibration: unmatched peaks above z (and Q) in search vs control
     def count(kind, z, qmin=0):
         return sum(1 for p in rows[kind] if not p['known'] and p['z'] >= z and (p['Q'] or 0) >= qmin)
@@ -242,7 +249,9 @@ if __name__ == '__main__':
     ap.add_argument('--tiles', default=S.TILE_DIR, help='folder of tile JSONs')
     ap.add_argument('--out', default=RES, help='output folder')
     ap.add_argument('--inj', default=None, help='injection CSV (default: <out>/injections.csv)')
+    ap.add_argument('--veto-pm', default=None, help='pmra,pmdec,radius (mas/yr): drop peaks in this PM disc, e.g. -3.16,-5.59,1.0')
     a = ap.parse_args()
+    VETO = tuple(float(x) for x in a.veto_pm.split(',')) if a.veto_pm else None
     TILES, RES = os.path.abspath(a.tiles), os.path.abspath(a.out)
     INJ = a.inj or os.path.join(RES, 'injections.csv')
     main()
