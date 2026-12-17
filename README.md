@@ -402,7 +402,7 @@ The two unexplained peaks are:
   different PM.
 
 The control allows up to one such peak per field, so neither is a detection. The second is worth a look in
-VIRAC2. **The ratio background changes the thresholds, not the conclusion: no new globular cluster in 112 deg² of
+VIRAC2. **The ratio background changes the thresholds, not the conclusion: no new globular cluster in 105 deg² of
 the Gaia bulge.**
 
 ## Next steps (not done)
