@@ -401,8 +401,9 @@ The two unexplained peaks are:
 - **(9.18, +1.54)**: 16 stars, PM (+1.25, +0.75), G ≈ 18.1, BP−RP 2.1, Q = 14. It is 8′ from UFMG 75, but at a
   different PM.
 
-The control allows up to one such peak per field, so neither is a detection. The second is worth a look in
-VIRAC2. **The ratio background changes the thresholds, not the conclusion: no new globular cluster in 105 deg² of
+The control allows up to one such peak per field, so neither is a detection. In VIRAC2 there is no near-IR peak at the
+second one's PM. The nearest VIRAC2 peak (z = 10, 74 stars, PM (+0.75, −0.25)) is UFMG 75 itself, so the Gaia peak
+is most likely a fringe of UFMG 75 or noise. **The ratio background changes the thresholds, not the conclusion: no new globular cluster in 105 deg² of
 the Gaia bulge.**
 
 ## Next steps (not done)
